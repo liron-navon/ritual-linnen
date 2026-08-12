@@ -1,0 +1,293 @@
+@import 'tailwindcss';
+
+/* ---------- Web fonts ---------- */
+@import '@fontsource-variable/playfair-display/index.css';
+@import '@fontsource-variable/inter/index.css';
+
+/* ---------- Design tokens (Tailwind v4 @theme) ----------
+ * Anything declared here becomes a Tailwind utility:
+ *   --color-cream → bg-cream, text-cream, border-cream
+ *   --font-display → font-display
+ */
+@theme {
+  /* Brand palette — Ritual & Linen: soft neutral linen (white, cream, beige,
+   * sand, light grey) with a warm taupe accent. Token names kept
+   * (cream/nude/champagne/gold/ink) so 70+ utility usages re-skin
+   * automatically; only the HEX values shift. */
+  --color-cream: #faf7f2;        /* page background — warm off-white linen */
+  --color-cream-deep: #f1ece3;   /* alternate section — soft sand */
+  --color-nude: #e7ddd0;         /* pale beige */
+  --color-nude-deep: #d6c7b4;
+  --color-champagne: #b8a488;    /* soft taupe — eyebrow numerals & fine accents */
+  --color-champagne-soft: #cdbfa8;
+  --color-gold: #a68b6a;         /* warm sand/taupe — borders & primary accents */
+  --color-gold-deep: #6f5b3d;    /* deep taupe — hover & emphasis (WCAG-AA on cream) */
+  /* Soft sand — placeholder swatch behind images that fade in.
+   * (Memory note: image fade-in placeholders use bg-gold, never charcoal or cream.) */
+  --color-bg-gold: #e6dbc9;
+  --color-ink: #2b2620;          /* warm near-black — readable body text on light */
+  --color-ink-soft: #4a4339;
+  --color-muted: #756b5e;
+  --color-muted-soft: #a49a8b;
+  --color-line: #e5ddd0;
+
+  /* Type families */
+  --font-display: 'Playfair Display Variable', 'Times New Roman', serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  /* Type scale */
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.65;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+
+  /* Container */
+  --container-narrow: 64rem;
+  --container-wide: 80rem;
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+
+/* ---------- Base layer ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: 'kern', 'liga', 'calt';
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  /* Global image transition — guarantees hover scales & fade-ins
+   * animate smoothly. Tailwind v4 changed `scale-*` to set the
+   * standalone `scale` CSS property (not `transform`), so it must be
+   * named explicitly here or the hover zoom snaps instantly. */
+  img {
+    transition:
+      opacity 700ms var(--ease-premium),
+      transform 1200ms var(--ease-premium),
+      scale 1200ms var(--ease-premium);
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-cream);
+  }
+
+  /* Anchored sections account for sticky header height */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Reduce motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .hero-image { transform: none !important; }
+    .hero-anim { opacity: 1 !important; transform: none !important; }
+    .tile-caption { transform: none !important; opacity: 1 !important; }
+  }
+}
+
+/* ---------- Reveal-on-scroll (JS-driven, cross-browser) ----------
+ * IntersectionObserver in BaseHead.astro adds `.reveal-js` to <html> the
+ * moment the head parses, switching reveals into a hidden start state. As
+ * each `.reveal` / `.reveal-stagger` crosses the viewport, the observer
+ * flips `.is-visible` and the CSS transition plays the fade-up. With no JS,
+ * `.reveal-js` is never set and content stays fully visible — accessible by
+ * default, animated when JS is available.
+ */
+@layer utilities {
+  html.reveal-js :where(.reveal, .reveal-stagger > *) {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 900ms var(--ease-premium),
+      transform 900ms var(--ease-premium);
+    will-change: opacity, transform;
+  }
+
+  html.reveal-js .reveal.is-visible,
+  html.reveal-js .reveal-stagger.is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  html.reveal-js .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+  html.reveal-js .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 90ms; }
+  html.reveal-js .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
+  html.reveal-js .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 270ms; }
+  html.reveal-js .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 360ms; }
+  html.reveal-js .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 450ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.reveal-js :where(.reveal, .reveal-stagger > *) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/* ---------- Hero motion ----------
+ * Slow Ken Burns zoom on the hero image, staggered fade-up on the hero copy.
+ */
+@layer utilities {
+  @keyframes kenBurns {
+    0%   { transform: scale(1) translate3d(0, 0, 0); }
+    100% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(1.25rem); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-image {
+    opacity: 0;
+    animation: kenBurns 18s cubic-bezier(0.45, 0, 0.2, 1) both;
+    transform-origin: 55% 45%;
+    will-change: transform, opacity;
+    transition: opacity 700ms var(--ease-premium);
+  }
+  .hero-image.is-loaded { opacity: 1; }
+
+  @keyframes heroImageFallback { to { opacity: 1; } }
+  .hero-image:not(.is-loaded) {
+    animation:
+      kenBurns 18s cubic-bezier(0.45, 0, 0.2, 1) both,
+      heroImageFallback 700ms var(--ease-premium) 2s forwards;
+  }
+
+  .hero-anim { opacity: 0; }
+  .hero-ready .hero-anim {
+    animation: heroFadeUp 900ms var(--ease-premium) both;
+  }
+  .hero-ready .hero-anim-1 { animation-delay: 80ms; }
+  .hero-ready .hero-anim-2 { animation-delay: 200ms; }
+  .hero-ready .hero-anim-3 { animation-delay: 340ms; }
+  .hero-ready .hero-anim-4 { animation-delay: 480ms; }
+  .hero-ready .hero-anim-5 { animation-delay: 620ms; }
+
+  @keyframes heroFadeOnly { from { opacity: 0; } to { opacity: 1; } }
+  .hero-anim-fade { opacity: 0; }
+  .hero-ready .hero-anim-fade {
+    animation: heroFadeOnly 700ms var(--ease-premium) both;
+    animation-delay: 1600ms;
+  }
+
+  /* Tile images: fade in once decoded, with a 2s no-JS fallback.
+   * Include `transform` in the transition list so per-tile hover zooms
+   * (Tailwind `transition-transform duration-[1200ms]`) aren't clobbered
+   * by this shorthand. */
+  .tile-image {
+    opacity: 0;
+    transition:
+      opacity 700ms var(--ease-premium),
+      transform 1200ms var(--ease-premium),
+      scale 1200ms var(--ease-premium);
+    will-change: opacity, transform, scale;
+  }
+  .tile-image.is-loaded { opacity: 1; }
+  @keyframes tileImageFallback { to { opacity: 1; } }
+  .tile-image:not(.is-loaded) {
+    animation: tileImageFallback 700ms var(--ease-premium) 2s forwards;
+  }
+}
+
+/* ---------- Scroll cue & link underline ---------- */
+@layer utilities {
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.4; }
+    50%      { transform: scaleY(1.6); opacity: 0.9; }
+  }
+
+  .scroll-cue-line {
+    transform-origin: top center;
+    animation: scrollPulse 2.4s var(--ease-premium) infinite;
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 420ms var(--ease-premium);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Tile caption rise ---------- */
+@layer utilities {
+  .tile-caption {
+    transform: translateY(0.5rem);
+    opacity: 0.95;
+    transition: transform 520ms var(--ease-premium), opacity 520ms var(--ease-premium);
+  }
+  .group:hover .tile-caption,
+  .group:focus-within .tile-caption {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ---------- Marquee / trust strip ---------- */
+@layer utilities {
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
+}

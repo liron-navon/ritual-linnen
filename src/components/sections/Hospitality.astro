@@ -1,0 +1,71 @@
+---
+import type { Locale } from '@config/site';
+import { useTranslations } from '@i18n/ui';
+import { Image } from 'astro:assets';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Button from '@components/ui/Button.astro';
+
+import h1 from '@/assets/hospitality/hospitality-1.webp';
+import h2 from '@/assets/hospitality/hospitality-2.webp';
+import h3 from '@/assets/hospitality/hospitality-3.webp';
+
+import enDict from '@i18n/en.json';
+import nlDict from '@i18n/nl.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const dicts = { en: enDict, nl: nlDict } as const;
+const items = dicts[locale].hospitality.items;
+const images = [h1, h2, h3];
+---
+<section id="hospitality" class="py-(--spacing-section) bg-nude">
+  <div class="mx-auto max-w-(--container-wide) px-6 lg:px-10">
+    <div class="reveal">
+      <SectionHeading
+        eyebrow={t('hospitality.eyebrow')}
+        title={t('hospitality.title')}
+        lede={t('hospitality.lede')}
+      />
+    </div>
+
+    <div class="mt-16 grid gap-8 md:gap-10 md:grid-cols-3 reveal-stagger">
+      {items.map((item, i) => (
+        <article class="group flex flex-col bg-cream">
+          <figure class="relative aspect-[4/5] overflow-hidden bg-bg-gold">
+            <Image
+              src={images[i]}
+              alt={item.name}
+              widths={[480, 768, 1024]}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+              data-tile-image
+              class="tile-image w-full h-full object-cover group-hover:scale-[1.04]"
+            />
+          </figure>
+          <div class="p-8 flex flex-col gap-4 flex-1">
+            <h3 class="font-display text-h3 text-ink">{item.name}</h3>
+            <p class="font-body text-sm text-ink-soft leading-relaxed flex-1">
+              {item.summary}
+            </p>
+            <a
+              href="#contact"
+              class="font-body text-xs uppercase tracking-[0.22em] text-ink hover:text-gold-deep link-underline self-start"
+            >
+              {t('common.enquire')}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-14 flex justify-center reveal">
+      <Button href="#contact" variant="ink">
+        {t('common.enquire')}
+      </Button>
+    </div>
+  </div>
+</section>

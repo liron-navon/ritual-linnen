@@ -1,0 +1,119 @@
+{
+  "common": {
+    "languageSwitcher": "Taal",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "skipToContent": "Naar de inhoud",
+    "enquire": "Informeer",
+    "learnMore": "Meer lezen"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Collectie",
+    "hospitality": "Hospitality",
+    "why": "Waarom wij",
+    "about": "Over ons",
+    "contact": "Contact",
+    "scrollCue": "Scroll"
+  },
+  "hero": {
+    "eyebrow": "Premium handdoeken & huistextiel · Nederland",
+    "title": "Comfort geweven\nvoor dagelijkse rituelen.",
+    "subtitle": "Premium handdoeken en huistextiel voor thuis, hotels, spa's en hospitality — gekozen om hun zachtheid, duurzaamheid en tijdloze ontwerp.",
+    "ctaPrimary": "Bekijk de collectie",
+    "ctaSecondary": "Over ons"
+  },
+  "intro": {
+    "eyebrow": "De belofte van Ritual & Linen",
+    "title": "Ingetogen luxe voor elke dag.",
+    "body": "Ritual & Linen brengt comfort, elegantie en blijvende kwaliteit in elk huis en elke gastbeleving. We selecteren textiel van hoogwaardige materialen, geschikt voor het dagelijkse huishouden én voor hotels, guesthouses, spa's en hospitality-bedrijven.",
+    "values": [
+      { "title": "Gekozen voor comfort", "body": "Zacht, absorberend textiel dat vanaf het eerste gebruik doordacht aanvoelt." },
+      { "title": "Gemaakt om te blijven", "body": "Hoogwaardige materialen, geselecteerd op duurzaamheid, was na was." },
+      { "title": "Tijdloos ontwerp", "body": "Rustige, neutrale tinten die in elk interieur passen." }
+    ]
+  },
+  "categories": {
+    "eyebrow": "Collectie",
+    "title": "Textiel voor elke ruimte.",
+    "lede": "Een groeiend assortiment handdoeken en huistextiel — van de badkamer tot de slaapkamer, voor thuis en voor de hospitality.",
+    "items": [
+      { "title": "Badhanddoeken", "caption": "Zachte, absorberende handdoeken voor dagelijks comfort." },
+      { "title": "Badjassen", "caption": "Zachte, omhullende badjassen voor thuis en de spa." },
+      { "title": "Beddengoedsets", "caption": "Op elkaar afgestemde sets voor een rustgevende slaapkamer." },
+      { "title": "Hotelhanddoeken", "caption": "Slijtvaste handdoeken, gemaakt voor de hospitality." },
+      { "title": "Spatextiel", "caption": "Rustig, tactiel textiel voor wellnessruimtes." },
+      { "title": "Biologisch Katoen Collectie", "caption": "Van nature zacht textiel van biologisch katoen." }
+    ],
+    "moreLabel": "Ook in het assortiment",
+    "more": [
+      "Handdoeken",
+      "Gastendoekjes",
+      "Dekbedovertrekken",
+      "Kussenslopen",
+      "Lakens",
+      "Badkameraccessoires"
+    ]
+  },
+  "hospitality": {
+    "eyebrow": "Hospitality-oplossingen",
+    "title": "Linnengoed voor ruimtes die gastvrij zijn.",
+    "lede": "Textiel dat past bij de eisen van de hospitality — comfortabel voor gasten, duurzaam voor dagelijks gebruik. Assortiment en details op aanvraag.",
+    "items": [
+      {
+        "name": "Hotels & boutique-verblijven",
+        "summary": "Handdoeken en beddengoed voor hotels, boutiquehotels en resorts — een consistente, elegante gastbeleving die tegen dagelijks wassen bestand is."
+      },
+      {
+        "name": "Spa's & wellness",
+        "summary": "Zacht, tactiel textiel voor wellnesscentra en spa's — badjassen, handdoeken en spalinnen die behandelruimtes rustig en verzorgd laten aanvoelen."
+      },
+      {
+        "name": "Vakantiehuizen & interieur",
+        "summary": "Praktisch, mooi textiel voor vakantiehuizen, Airbnb-woningen en interieurontwerpers die ruimtes stylen die gasten bijblijven."
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Waarom kiezen voor ons",
+    "title": "Doordacht tot in het detail.",
+    "lede": "Hoe premium textiel er in de praktijk uitziet — en waarom huishoudens en hospitality-bedrijven terugkomen.",
+    "points": [
+      { "title": "Premium materialen", "body": "Textiel geselecteerd van hoogwaardige materialen, gekozen om hoe het voelt en draagt." },
+      { "title": "Zacht & comfortabel", "body": "Een zachtheid die u vanaf het eerste gebruik merkt — en blijft merken." },
+      { "title": "Duurzame kwaliteit", "body": "Gemaakt om comfort en vorm te behouden, was na was." },
+      { "title": "Elegante ontwerpen", "body": "Tijdloze, neutrale tinten die in elk interieur passen." },
+      { "title": "Hospitality-oplossingen", "body": "Assortiment afgestemd op hotels, spa's en hospitality-bedrijven." },
+      { "title": "Betrouwbare klantenservice", "body": "Een team dat u direct kunt bereiken en u graag helpt kiezen." },
+      { "title": "Groeiende collectie", "body": "Een uitbreidend assortiment handdoeken en huistextiel voor het hele huis." }
+    ]
+  },
+  "about": {
+    "eyebrow": "Over ons",
+    "title": "Comfort en kwaliteit, thuisgebracht.",
+    "body": [
+      "Ritual & Linen zet zich in voor premium handdoeken en huistextiel die comfort, duurzaamheid en tijdloos ontwerp verenigen.",
+      "We selecteren zorgvuldig producten van hoogwaardige materialen, met collecties die geschikt zijn voor het dagelijkse huishouden én voor hotels, guesthouses, spa's en hospitality-bedrijven. Onze missie is om comfort, elegantie en blijvende kwaliteit te brengen in elk huis en elke gastbeleving."
+    ],
+    "highlights": [
+      "Gevestigd in Breda, Nederland",
+      "Voor thuis én voor de hospitality"
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Laten we over textiel praten.",
+    "body": "Voor productvragen, hospitality-assortiment of iets anders — e-mail is de makkelijkste manier om ons team te bereiken.",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Telefoon",
+    "addressLabel": "Adres",
+    "emailCta": "Mail info@ritual-linnen.com"
+  },
+  "footer": {
+    "tagline": "Premium handdoeken en huistextiel — voor thuis en de hospitality, uit Nederland.",
+    "company": "Bedrijf",
+    "copyright": "© {year} {brand}. Alle rechten voorbehouden.",
+    "kvk": "KVK {kvk}",
+    "vat": "btw {vat}"
+  }
+}

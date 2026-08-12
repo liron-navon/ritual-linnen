@@ -1,0 +1,73 @@
+---
+import { SITE, type Locale } from '@config/site';
+import { useTranslations, localizeUrl } from '@i18n/ui';
+import { PRIMARY_NAV } from '@data/nav';
+import LanguageSwitcher from '@components/islands/LanguageSwitcher';
+import MobileMenu from '@components/islands/MobileMenu';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const homeUrl = localizeUrl(locale, '/');
+const pathname = Astro.url.pathname;
+
+const navItems = PRIMARY_NAV.map((item) => ({
+  href: `${homeUrl}${item.hash}`.replace(/\/+#/, '/#'),
+  label: t(item.i18nKey),
+}));
+---
+<header
+  data-header
+  class="fixed top-0 inset-x-0 z-40 transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ease-[var(--ease-premium)] border-b border-transparent"
+>
+  <div class="mx-auto max-w-(--container-wide) px-6 lg:px-10 h-20 flex items-center justify-between">
+    <a
+      href={homeUrl}
+      class="font-display text-xl tracking-wide text-ink hover:text-gold-deep transition-colors"
+      aria-label={SITE.brand}
+    >
+      {SITE.brand}
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-10" aria-label="Primary">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="font-body text-sm tracking-wide text-ink-soft hover:text-gold-deep transition-colors link-underline"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <LanguageSwitcher client:visible currentLocale={locale} currentPath={pathname} />
+      <MobileMenu client:load locale={locale} navItems={navItems} />
+    </div>
+  </div>
+</header>
+
+<script>
+  // Liquid-glass header: transparent over the hero, frosted past the threshold.
+  const header = document.querySelector('[data-header]');
+  const SCROLLED = [
+    'bg-cream/40',
+    'backdrop-blur-xl',
+    'backdrop-saturate-150',
+    'shadow-[0_8px_24px_-16px_rgba(43,38,32,0.18)]',
+    'border-cream/30',
+  ];
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 24) {
+      header.classList.add(...SCROLLED);
+    } else {
+      header.classList.remove(...SCROLLED);
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

@@ -1,0 +1,80 @@
+---
+import type { Locale } from '@config/site';
+import { useTranslations } from '@i18n/ui';
+import { Image } from 'astro:assets';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+
+import c1 from '@/assets/categories/cat-1.webp';
+import c2 from '@/assets/categories/cat-2.webp';
+import c3 from '@/assets/categories/cat-3.webp';
+import c4 from '@/assets/categories/cat-4.webp';
+import c5 from '@/assets/categories/cat-5.webp';
+import c6 from '@/assets/categories/cat-6.webp';
+
+import enDict from '@i18n/en.json';
+import nlDict from '@i18n/nl.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const dicts = { en: enDict, nl: nlDict } as const;
+const items = dicts[locale].categories.items;
+const more = dicts[locale].categories.more;
+const moreLabel = dicts[locale].categories.moreLabel;
+const images = [c1, c2, c3, c4, c5, c6];
+
+// Mosaic: tall hero (col 1, rows 1-2), four standard tiles, full-width banner (row 3).
+const tileClasses = [
+  'aspect-[4/5] lg:aspect-auto lg:row-span-2',
+  'aspect-[4/3] lg:aspect-auto',
+  'aspect-[4/3] lg:aspect-auto',
+  'aspect-[4/3] lg:aspect-auto',
+  'aspect-[4/3] lg:aspect-auto',
+  'aspect-[16/9] sm:col-span-2 lg:aspect-auto lg:col-span-3',
+];
+---
+<section id="categories" class="py-(--spacing-section) bg-cream-deep">
+  <div class="mx-auto max-w-(--container-wide) px-6 lg:px-10">
+    <div class="reveal">
+      <SectionHeading
+        eyebrow={t('categories.eyebrow')}
+        title={t('categories.title')}
+        lede={t('categories.lede')}
+      />
+    </div>
+
+    <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3 lg:auto-rows-[clamp(220px,22vw,300px)] reveal-stagger">
+      {items.map((item, i) => (
+        <figure class={`group relative overflow-hidden bg-bg-gold ${tileClasses[i]}`}>
+          <Image
+            src={images[i]}
+            alt={`${item.title} — ${item.caption}`}
+            widths={[480, 768, 1200]}
+            sizes="(max-width: 1024px) 100vw, 33vw"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+            data-tile-image
+            class="tile-image w-full h-full object-cover group-hover:scale-[1.06]"
+          />
+          <figcaption class="tile-caption absolute inset-x-0 bottom-0 p-5 lg:p-6 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent text-cream">
+            <p class="font-display text-xl">{item.title}</p>
+            <p class="mt-1 font-body text-xs uppercase tracking-[0.18em] text-cream/80">{item.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-12 reveal">
+      <p class="font-body text-eyebrow uppercase tracking-[0.18em] text-muted mb-4">{moreLabel}</p>
+      <ul class="flex flex-wrap gap-3">
+        {more.map((label) => (
+          <li class="font-body text-sm text-ink-soft border border-line bg-cream px-4 py-2">
+            {label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

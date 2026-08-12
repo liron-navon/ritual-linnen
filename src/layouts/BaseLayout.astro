@@ -1,0 +1,73 @@
+---
+import BaseHead from '@components/BaseHead.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import { LOCALE_LABELS, type Locale } from '@config/site';
+import { useTranslations } from '@i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path?: string;
+}
+
+const { locale, title, description, path = '/' } = Astro.props;
+const t = useTranslations(locale);
+const htmlLang = LOCALE_LABELS[locale].htmlLang;
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <BaseHead locale={locale} title={title} description={description} path={path} />
+  </head>
+  <body class="bg-cream text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-cream focus:px-4 focus:py-2"
+    >
+      {t('common.skipToContent')}
+    </a>
+    <Header locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+
+    <script is:inline>
+      // Fade every `[data-tile-image]` in once its image has decoded. Cached /
+      // already-loaded images need the `complete && naturalWidth > 0` path
+      // because their `load` event will never fire again.
+      (() => {
+        const reveal = (img) => img.classList.add('is-loaded');
+        const wire = (img) => {
+          if (img.complete && img.naturalWidth > 0) {
+            reveal(img);
+          } else {
+            img.addEventListener('load', () => reveal(img), { once: true });
+            img.addEventListener('error', () => reveal(img), { once: true });
+          }
+        };
+        document.querySelectorAll('[data-tile-image]').forEach(wire);
+      })();
+
+      // Hero readiness — flip `.hero-ready` on the hero section as soon as
+      // the hero image has decoded so the staggered fade-up runs over a
+      // visible photo instead of a dark void.
+      (() => {
+        const sec = document.querySelector('[data-hero-section]');
+        const img = document.querySelector('[data-hero-image]');
+        if (!sec || !img) return;
+        const ready = () => sec.classList.add('hero-ready');
+        if (img.complete && img.naturalWidth > 0) {
+          ready();
+        } else {
+          img.addEventListener('load', ready, { once: true });
+          img.addEventListener('error', ready, { once: true });
+          // Safety: don't leave the hero copy invisible if load never fires.
+          setTimeout(ready, 1800);
+        }
+      })();
+    </script>
+  </body>
+</html>

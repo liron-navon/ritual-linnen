@@ -1,0 +1,44 @@
+---
+import type { Locale } from '@config/site';
+import { SITE } from '@config/site';
+import { useTranslations } from '@i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-cream/90 mt-(--spacing-section)">
+  <div class="mx-auto max-w-(--container-wide) px-6 lg:px-10 py-16 grid gap-12 md:grid-cols-3">
+    <div class="md:col-span-2">
+      <p class="font-display text-2xl text-cream">{SITE.brand}</p>
+      <p class="mt-3 font-body text-sm text-cream/70 max-w-md leading-relaxed">
+        {t('footer.tagline')}
+      </p>
+      <address class="not-italic mt-6 font-body text-sm text-cream/70 leading-relaxed">
+        {SITE.legalEntity}<br />
+        {SITE.contact.address.line1}<br />
+        {SITE.contact.address.postalCode} {SITE.contact.address.city}<br />
+        {SITE.contact.address.country}
+      </address>
+    </div>
+
+    <div class="font-body text-sm space-y-3 text-cream/70">
+      <p class="uppercase tracking-[0.2em] text-xs text-cream/50">{t('footer.company')}</p>
+      <p>
+        <a href={`mailto:${SITE.contact.email}`} class="hover:text-gold transition-colors">
+          {SITE.contact.email}
+        </a>
+      </p>
+      {String(SITE.legal.kvk) !== 'TODO' && <p>{t('footer.kvk', { kvk: SITE.legal.kvk })}</p>}
+      {String(SITE.legal.vat) !== 'TODO' && <p>{t('footer.vat', { vat: SITE.legal.vat })}</p>}
+    </div>
+  </div>
+
+  <div class="border-t border-cream/10">
+    <div class="mx-auto max-w-(--container-wide) px-6 lg:px-10 py-6 text-xs text-cream/50 font-body">
+      {t('footer.copyright', { year, brand: SITE.legalEntity })}
+    </div>
+  </div>
+</footer>

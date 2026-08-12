@@ -1,0 +1,21 @@
+# Cloudflare Workers · Static Assets deployment
+# Used by `npx wrangler deploy` to upload dist/ to Cloudflare's edge.
+# Docs: https://developers.cloudflare.com/workers/static-assets/
+
+name = "ritual-linnen"
+compatibility_date = "2025-01-15"
+
+# Wrangler runs this before `deploy`/`dev`, so `npx wrangler deploy` produces
+# ./dist itself — no separate Cloudflare dashboard "build command" required.
+# Without it, git-connected Cloudflare builds run only `wrangler deploy`, find
+# no dist/, and fail. Validate with `npx wrangler deploy --dry-run`.
+[build]
+command = "npm run build"
+
+[assets]
+directory = "./dist"
+# `not_found_handling` controls what happens on an unmatched URL.
+#   "none" (default)            → Cloudflare's generic 404 page
+#   "404-page"                  → serves /404.html from dist if present
+#   "single-page-application"   → serves /index.html (for SPA routing, not us)
+not_found_handling = "404-page"

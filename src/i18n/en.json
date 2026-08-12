@@ -1,0 +1,119 @@
+{
+  "common": {
+    "languageSwitcher": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "enquire": "Enquire",
+    "learnMore": "Learn more"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Collection",
+    "hospitality": "Hospitality",
+    "why": "Why Us",
+    "about": "About",
+    "contact": "Contact",
+    "scrollCue": "Scroll"
+  },
+  "hero": {
+    "eyebrow": "Premium Towels & Home Textiles · Netherlands",
+    "title": "Comfort woven\nfor everyday rituals.",
+    "subtitle": "Premium-quality towels and home textiles for homes, hotels, spas, and hospitality — chosen for softness, durability, and timeless design.",
+    "ctaPrimary": "View the collection",
+    "ctaSecondary": "About us"
+  },
+  "intro": {
+    "eyebrow": "The Ritual & Linen promise",
+    "title": "Quiet luxury, made for daily life.",
+    "body": "Ritual & Linen brings comfort, elegance, and lasting quality into every home and guest experience. We source textiles made from high-quality materials, suited to everyday homes as much as hotels, guesthouses, spas, and hospitality businesses.",
+    "values": [
+      { "title": "Chosen for comfort", "body": "Soft, absorbent textiles that feel considered from the first use." },
+      { "title": "Made to last", "body": "High-quality materials selected for durability wash after wash." },
+      { "title": "Timeless design", "body": "Calm, neutral tones that settle into any interior." }
+    ]
+  },
+  "categories": {
+    "eyebrow": "Collection",
+    "title": "Textiles for every room.",
+    "lede": "A growing range of towels and home textiles — from the bathroom to the bedroom, for homes and hospitality alike.",
+    "items": [
+      { "title": "Bath Towels", "caption": "Plush, absorbent towels for everyday comfort." },
+      { "title": "Bathrobes", "caption": "Soft, enveloping robes for home and spa." },
+      { "title": "Bedding Sets", "caption": "Coordinated sets for a restful bedroom." },
+      { "title": "Hotel Towels", "caption": "Hard-wearing towels built for hospitality." },
+      { "title": "Spa Textiles", "caption": "Calm, tactile textiles for wellness spaces." },
+      { "title": "Organic Cotton Collection", "caption": "Naturally soft textiles in organic cotton." }
+    ],
+    "moreLabel": "Also in the range",
+    "more": [
+      "Hand Towels",
+      "Face Towels",
+      "Duvet Covers",
+      "Pillowcases",
+      "Bed Sheets",
+      "Bathroom Accessories"
+    ]
+  },
+  "hospitality": {
+    "eyebrow": "Hospitality solutions",
+    "title": "Linen for spaces that host.",
+    "lede": "Textiles suited to the demands of hospitality — comfortable for guests, durable for daily turnover. Ranges and details available on request.",
+    "items": [
+      {
+        "name": "Hotels & Boutique Stays",
+        "summary": "Towels and bedding for hotels, boutique hotels, and resorts — a consistent, elegant guest experience that stands up to daily laundering."
+      },
+      {
+        "name": "Spas & Wellness",
+        "summary": "Soft, tactile textiles for wellness centres and spas — robes, towels, and spa linen that make treatment spaces feel calm and cared for."
+      },
+      {
+        "name": "Holiday Homes & Interiors",
+        "summary": "Practical, beautiful textiles for holiday homes, Airbnb properties, and interior designers styling spaces that guests remember."
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Why choose us",
+    "title": "Considered in every detail.",
+    "lede": "What premium-quality textiles look like day to day — and why homes and hospitality businesses keep coming back.",
+    "points": [
+      { "title": "Premium Materials", "body": "Textiles selected from high-quality materials, chosen for how they feel and wear." },
+      { "title": "Soft & Comfortable", "body": "A softness you notice from the first use — and keep noticing." },
+      { "title": "Durable Quality", "body": "Built to hold their comfort and shape through repeated washing." },
+      { "title": "Elegant Designs", "body": "Timeless, neutral tones designed to suit any interior." },
+      { "title": "Hospitality Solutions", "body": "Ranges suited to hotels, spas, and hospitality businesses." },
+      { "title": "Reliable Customer Service", "body": "A team you can reach directly, happy to help you choose." },
+      { "title": "Growing Product Collection", "body": "An expanding range of towels and home textiles across the home." }
+    ]
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Comfort and quality, brought home.",
+    "body": [
+      "Ritual & Linen is dedicated to providing premium-quality towels and home textiles that combine comfort, durability, and timeless design.",
+      "We carefully source products made from high-quality materials, offering collections suitable for everyday homes as well as hotels, guesthouses, spas, and hospitality businesses. Our mission is to bring comfort, elegance, and lasting quality into every home and guest experience."
+    ],
+    "highlights": [
+      "Based in Breda, the Netherlands",
+      "For homes and hospitality alike"
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's talk textiles.",
+    "body": "For product enquiries, hospitality ranges, or anything else — email is the easiest way to reach our team.",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "addressLabel": "Address",
+    "emailCta": "Email info@ritual-linnen.com"
+  },
+  "footer": {
+    "tagline": "Premium towels and home textiles — for homes and hospitality, from the Netherlands.",
+    "company": "Company",
+    "copyright": "© {year} {brand}. All rights reserved.",
+    "kvk": "KVK {kvk}",
+    "vat": "VAT {vat}"
+  }
+}

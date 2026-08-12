@@ -1,0 +1,50 @@
+---
+import type { Locale } from '@config/site';
+import { SITE } from '@config/site';
+import { useTranslations } from '@i18n/ui';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Button from '@components/ui/Button.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const labelClass = 'block font-body text-xs uppercase tracking-[0.22em] text-muted';
+---
+<section id="contact" class="py-(--spacing-section) bg-cream">
+  <div class="mx-auto max-w-(--container-wide) px-6 lg:px-10 grid gap-16 lg:grid-cols-2 lg:gap-24 items-start">
+    <div class="reveal">
+      <SectionHeading
+        eyebrow={t('contact.eyebrow')}
+        title={t('contact.title')}
+        lede={t('contact.body')}
+      />
+
+      <dl class="mt-12 space-y-6 font-body text-sm">
+        <div>
+          <dt class={labelClass}>{t('contact.emailLabel')}</dt>
+          <dd class="mt-2">
+            <a href={`mailto:${SITE.contact.email}`} class="text-ink hover:text-gold-deep link-underline text-base">
+              {SITE.contact.email}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class={labelClass}>{t('contact.addressLabel')}</dt>
+          <dd class="mt-2 text-ink-soft text-base leading-relaxed not-italic">
+            {SITE.legalEntity}<br />
+            {SITE.contact.address.line1}<br />
+            {SITE.contact.address.postalCode} {SITE.contact.address.city}<br />
+            {SITE.contact.address.country}
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="reveal flex lg:justify-end">
+      <Button href={`mailto:${SITE.contact.email}`} variant="gold" size="lg">
+        {t('contact.emailCta')}
+      </Button>
+    </div>
+  </div>
+</section>

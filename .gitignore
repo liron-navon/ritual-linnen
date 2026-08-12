@@ -1,0 +1,25 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Wrangler
+.wrangler/
+
+# Local working downloads (source images, etc. — kept out of git)
+downloads/
+
+# Private owner reference — secrets, emails, phone numbers, passwords. Never tracked.
+info.md

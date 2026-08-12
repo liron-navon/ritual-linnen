@@ -1,0 +1,52 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'gold' | 'ink' | 'cream' | 'outline-ink' | 'outline-cream';
+  size?: 'md' | 'lg';
+  class?: string;
+  rel?: string;
+  target?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'gold',
+  size = 'md',
+  class: extraClass = '',
+  rel,
+  target,
+  ariaLabel,
+} = Astro.props;
+
+const sizeClasses = size === 'lg' ? 'px-8 py-4 text-sm' : 'px-6 py-3 text-xs';
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  gold: 'bg-gold text-cream hover:bg-gold-deep border border-gold hover:border-gold-deep',
+  ink: 'bg-ink text-cream hover:bg-ink-soft border border-ink hover:border-ink-soft',
+  cream: 'bg-cream text-ink hover:bg-cream-deep border border-cream hover:border-cream-deep',
+  'outline-ink': 'bg-transparent text-ink hover:bg-ink hover:text-cream border border-ink',
+  'outline-cream': 'bg-transparent text-cream hover:bg-cream hover:text-ink border border-cream',
+};
+
+const classes = [
+  'inline-flex items-center justify-center gap-2',
+  'font-body uppercase tracking-[0.2em]',
+  'transition-colors duration-300 ease-[var(--ease-premium)]',
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream',
+  sizeClasses,
+  variantClasses[variant],
+  extraClass,
+].join(' ');
+---
+{href ? (
+  <a href={href} class={classes} rel={rel} target={target} aria-label={ariaLabel}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} aria-label={ariaLabel}>
+    <slot />
+  </button>
+)}

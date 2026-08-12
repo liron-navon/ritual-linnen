@@ -1,0 +1,224 @@
+---
+import '@styles/global.css';
+import { getImage } from 'astro:assets';
+import { SITE, type Locale } from '@config/site';
+import { localizeUrl } from '@i18n/ui';
+import heroImage from '@/assets/hero/hero-2.webp';
+
+// Fingerprinted URLs for the latin subset of each variable font so we can
+// preload them in <head>. Without this, fonts are only discovered after the
+// CSS parses → flash-of-unstyled-text + layout shift on reload.
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import playfairLatinWoff2 from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path within the locale tree, e.g. "/" or "/about". */
+  path?: string;
+}
+
+const { locale, title, description, path = '/' } = Astro.props;
+const siteUrl = new URL(localizeUrl(locale, path), Astro.site).toString();
+const ogImageUrl = new URL('/og-image.webp', Astro.site).toString();
+
+// Generate exactly the responsive variants Hero.astro renders, so the browser
+// can prefetch the right size before parsing the <img> tag.
+const heroPreload = await getImage({
+  src: heroImage,
+  widths: [768, 1280, 1920, 2400],
+  sizes: '100vw',
+  formats: ['webp'],
+  quality: 82,
+});
+
+const ogLang: Record<Locale, string> = {
+  en: 'en_US',
+  nl: 'nl_NL',
+};
+
+const ogImageAlt: Record<Locale, string> = {
+  en: 'Ritual & Linen — premium towels and home textiles from the Netherlands.',
+  nl: 'Ritual & Linen — premium handdoeken en huistextiel uit Nederland.',
+};
+
+const descByLocale: Record<Locale, string> = {
+  en: 'Ritual & Linen supplies premium-quality towels and home textiles — bath towels, bathrobes, bedding, and hotel & spa collections — for homes and hospitality, from the Netherlands.',
+  nl: 'Ritual & Linen levert premium handdoeken en huistextiel — badhanddoeken, badjassen, beddengoed en hotel- & spacollecties — voor thuis en de hospitality, vanuit Nederland.',
+};
+
+const inLanguageByLocale: Record<Locale, string> = {
+  en: 'en-US',
+  nl: 'nl-NL',
+};
+
+const hasVat = String(SITE.legal.vat) !== 'TODO';
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.legalEntity,
+  alternateName: SITE.brand,
+  url: SITE.url,
+  logo: new URL('/favicon.svg', Astro.site).toString(),
+  image: ogImageUrl,
+  description: descByLocale[locale],
+  email: SITE.contact.email,
+  ...(hasVat ? { taxID: SITE.legal.vat, vatID: SITE.legal.vat } : {}),
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'KVK', value: SITE.legal.kvk },
+    ...(hasVat ? [{ '@type': 'PropertyValue', propertyID: 'VAT', value: SITE.legal.vat }] : []),
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.contact.address.line1,
+    postalCode: SITE.contact.address.postalCode,
+    addressLocality: SITE.contact.address.city,
+    addressCountry: SITE.contact.address.countryCode,
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Netherlands' },
+    { '@type': 'Place', name: 'European Union' },
+  ],
+  sameAs: SITE.social.map((s) => s.href),
+};
+
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE.url}/#localbusiness`,
+  name: SITE.legalEntity,
+  url: SITE.url,
+  image: ogImageUrl,
+  description: descByLocale[locale],
+  email: SITE.contact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.contact.address.line1,
+    postalCode: SITE.contact.address.postalCode,
+    addressLocality: SITE.contact.address.city,
+    addressCountry: SITE.contact.address.countryCode,
+  },
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.brand,
+  description: descByLocale[locale],
+  publisher: { '@id': `${SITE.url}/#organization` },
+  inLanguage: SITE.locales.map((loc) => inLanguageByLocale[loc as Locale]),
+};
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#faf7f2" />
+<meta name="color-scheme" content="light" />
+<meta name="format-detection" content="telephone=no" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={SITE.legalEntity} />
+<meta name="publisher" content={SITE.legalEntity} />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="keywords" content="towels, bath towels, hand towels, bathrobes, bedding sets, duvet covers, bed sheets, hotel towels, spa textiles, organic cotton, home textiles, hospitality linen, Netherlands, Ritual & Linen" />
+
+<link rel="canonical" href={siteUrl} />
+{SITE.locales.map((loc) => (
+  <link
+    rel="alternate"
+    hreflang={inLanguageByLocale[loc as Locale]}
+    href={new URL(localizeUrl(loc, path), Astro.site).toString()}
+  />
+))}
+<link rel="alternate" hreflang="x-default" href={new URL(localizeUrl(SITE.defaultLocale, path), Astro.site).toString()} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="mask-icon" href="/favicon.svg" color="#2E2333" />
+
+{/* Preload variable fonts (latin subset covers EN/NL). */}
+<link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={playfairLatinWoff2} crossorigin />
+
+<link
+  rel="preload"
+  as="image"
+  href={heroPreload.src}
+  imagesrcset={heroPreload.srcSet.attribute}
+  imagesizes="100vw"
+  fetchpriority="high"
+/>
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.brand} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={siteUrl} />
+<meta property="og:locale" content={ogLang[locale]} />
+{SITE.locales
+  .filter((loc) => loc !== locale)
+  .map((loc) => (
+    <meta property="og:locale:alternate" content={ogLang[loc as Locale]} />
+  ))}
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:secure_url" content={ogImageUrl} />
+<meta property="og:image:type" content="image/webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt[locale]} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt[locale]} />
+
+<script is:inline>
+  // Reveal-on-scroll, gated by JS so non-JS visitors get fully visible content.
+  // Run BEFORE the body parses so `.reveal-js` is applied during the first
+  // style resolution — no flash of pre-animated content.
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('reveal-js');
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsIO = 'IntersectionObserver' in window;
+
+    const wire = () => {
+      const targets = document.querySelectorAll('.reveal, .reveal-stagger');
+      if (reduced || !supportsIO) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+      );
+      targets.forEach((el) => io.observe(el));
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', wire, { once: true });
+    } else {
+      wire();
+    }
+  })();
+</script>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />

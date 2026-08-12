@@ -1,0 +1,37 @@
+---
+import type { Locale } from '@config/site';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/sections/Hero.astro';
+import Intro from '@components/sections/Intro.astro';
+import Categories from '@components/sections/Categories.astro';
+import Hospitality from '@components/sections/Hospitality.astro';
+import WhyChooseUs from '@components/sections/WhyChooseUs.astro';
+import About from '@components/sections/About.astro';
+import Contact from '@components/sections/Contact.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+
+const titleByLocale: Record<Locale, string> = {
+  en: 'Ritual & Linen | Premium Towels & Home Textiles — Netherlands',
+  nl: 'Ritual & Linen | Premium Handdoeken & Huistextiel — Nederland',
+};
+
+const descriptionByLocale: Record<Locale, string> = {
+  en: 'Ritual & Linen offers premium towels and home textiles — bath towels, bathrobes, bedding, and hotel & spa collections — for homes and hospitality across the Netherlands and beyond.',
+  nl: 'Ritual & Linen biedt premium handdoeken en huistextiel — badhanddoeken, badjassen, beddengoed en hotel- & spacollecties — voor thuis en de hospitality in Nederland en daarbuiten.',
+};
+---
+<BaseLayout
+  locale={locale}
+  title={titleByLocale[locale]}
+  description={descriptionByLocale[locale]}
+>
+  <Hero locale={locale} />
+  <Intro locale={locale} />
+  <Categories locale={locale} />
+  <Hospitality locale={locale} />
+  <WhyChooseUs locale={locale} />
+  <About locale={locale} />
+  <Contact locale={locale} />
+</BaseLayout>

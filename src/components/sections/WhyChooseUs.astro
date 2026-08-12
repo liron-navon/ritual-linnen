@@ -1,0 +1,74 @@
+---
+import type { Locale } from '@config/site';
+import { useTranslations } from '@i18n/ui';
+
+import enDict from '@i18n/en.json';
+import nlDict from '@i18n/nl.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const dicts = { en: enDict, nl: nlDict } as const;
+const points = dicts[locale].why.points;
+
+// Inline stroke icons (currentColor), one per reason — ordered to match the
+// dictionary. Kept as raw SVG so no icon image assets need sourcing.
+const icons: string[] = [
+  // 01 Premium materials — layered squares
+  '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/>',
+  // 02 Soft & comfortable — folded towel
+  '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/><path d="M8 5v14"/><path d="M8 9h8"/>',
+  // 03 Durable quality — shield check
+  '<path d="M12 3 5 6v5c0 4.4 3 8.5 7 10 4-1.5 7-5.6 7-10V6l-7-3Z"/><path d="m9.5 12 1.8 1.8L15 10"/>',
+  // 04 Elegant designs — sparkle
+  '<path d="M12 3v18"/><path d="M3 12h18"/><path d="m6 6 12 12"/><path d="m18 6-12 12"/>',
+  // 05 Hospitality solutions — building
+  '<path d="M4 21V6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v15"/><path d="M15 10h4a1 1 0 0 1 1 1v10"/><path d="M8 9h3M8 13h3M8 17h3"/>',
+  // 06 Reliable service — headset
+  '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z"/><path d="M20 13a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2 1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1Z"/>',
+  // 07 Growing collection — stacked layers
+  '<path d="M4 8h16M6 12h12M8 16h8"/>',
+];
+---
+<section id="why" class="py-(--spacing-section) bg-cream-deep">
+  <div class="mx-auto max-w-(--container-wide) px-6 lg:px-10">
+    <div class="reveal max-w-3xl">
+      <p class="font-body text-eyebrow uppercase tracking-[var(--text-eyebrow--letter-spacing)] text-gold-deep mb-5">
+        {t('why.eyebrow')}
+      </p>
+      <h2 class="font-display text-h2 lg:text-h1 text-ink whitespace-pre-line">
+        {t('why.title')}
+      </h2>
+      <p class="mt-6 font-body text-lede text-ink-soft max-w-2xl">
+        {t('why.lede')}
+      </p>
+    </div>
+
+    <ul class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
+      {points.map((p, i) => (
+        <li class="bg-cream border-t-2 border-gold p-8 flex flex-col items-start gap-5">
+          <span class="text-gold-deep" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={icons[i] ?? ''}
+            />
+          </span>
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-champagne">
+            {String(i + 1).padStart(2, '0')}
+          </p>
+          <h3 class="font-display text-h3 text-ink">{p.title}</h3>
+          <p class="font-body text-sm text-ink-soft leading-relaxed">{p.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

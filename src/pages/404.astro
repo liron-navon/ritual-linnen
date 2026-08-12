@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/ui/Button.astro';
+---
+<BaseLayout
+  locale="en"
+  title="Page not found · Ritual & Linen"
+  description="The page you're looking for couldn't be found."
+>
+  <section class="min-h-[80vh] flex items-center justify-center px-6 py-(--spacing-section)">
+    <div class="text-center max-w-lg">
+      <p class="text-eyebrow uppercase tracking-[0.25em] text-gold-deep mb-4">404</p>
+      <h1 class="font-display text-h1 text-ink">This page slipped away.</h1>
+      <p class="mt-4 font-body text-muted">
+        The page you were looking for can't be found. It may have moved, or never existed.
+      </p>
+      <div class="mt-10">
+        <Button href="/" variant="ink">Return home</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
